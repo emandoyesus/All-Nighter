@@ -4,9 +4,6 @@
 	import IconSun from '@tabler/icons-svelte/icons/sun';
 	import IconPencil from '@tabler/icons-svelte/icons/pencil';
 	import IconCheck from '@tabler/icons-svelte/icons/check';
-	import IconSparkles from '@tabler/icons-svelte/icons/sparkles';
-	import IconFlame from '@tabler/icons-svelte/icons/flame';
-	import IconBolt from '@tabler/icons-svelte/icons/bolt';
 
 	type CountdownPhase = 'pre_sunset' | 'session_active' | 'sunrise';
 	type PhaseMode = 'auto' | 'pre_sunset' | 'session_active';
@@ -167,7 +164,7 @@
 		<div class="relative flex flex-col justify-between py-4">
 			<div class="flex items-center justify-between">
 				<span class="inline-flex items-center gap-2 rounded-full border border-amber/35 bg-amber/15 px-3 py-1 text-xs font-medium text-amber">
-					<IconSun size={16} stroke={2} />
+					<IconSun size={16} stroke={1.5} />
 					Sunrise reached
 				</span>
 				<span class="num text-xs text-amber-200/70">
@@ -176,9 +173,9 @@
 			</div>
 
 			<div class="my-auto py-6">
-				<p class="num font-mono text-xs uppercase tracking-[0.25em] text-amber-200/80">session complete</p>
-				<h2 class="mt-2 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-cream">
-					You made it through the night.
+				<p class="num font-mono text-xs text-amber-200/80">Session complete</p>
+				<h2 class="mt-2 text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-cream">
+					You made it through the night
 				</h2>
 				<p class="mt-3 max-w-[42ch] text-sm leading-relaxed text-taupe">
 					The sky is turning orange. The session has come to an end. Every track and intention was logged.
@@ -204,11 +201,11 @@
 					<div>
 						<div class="flex items-center gap-1.5">
 							{#if currentPhase === 'pre_sunset'}
-								<p class="num text-[10px] font-mono uppercase tracking-[0.22em] text-lamp font-semibold">Doors open at sunset (18:00)</p>
+								<p class="num text-xs font-mono text-lamp font-medium">Doors open at 18:00</p>
 								<span class="text-faint/60">·</span>
 								<p class="text-xs font-medium text-cream">Countdown to session</p>
 							{:else}
-								<p class="num text-[10px] font-mono uppercase tracking-[0.22em] text-lamp font-semibold">Session live</p>
+								<p class="num text-xs font-mono text-lamp font-medium">Session live</p>
 								<span class="text-faint/60">·</span>
 								<p class="text-xs font-medium text-cream">Lock-in till sunrise</p>
 							{/if}
@@ -220,9 +217,9 @@
 					<!-- Target Pill -->
 					{#if !editing}
 						{#if currentPhase === 'pre_sunset'}
-							<span class="inline-flex items-center gap-1 rounded-full border border-lamp/25 bg-lamp/10 px-2.5 py-1 text-xs text-lamp font-mono">
+							<span class="inline-flex items-center gap-1.5 rounded-full border border-lamp/25 bg-lamp/10 px-2.5 py-1 text-xs text-lamp font-mono">
 								<span>18:00</span>
-								<span class="text-[10px] uppercase tracking-wider text-lamp/80">sunset</span>
+								<span class="text-xs text-lamp/80">sunset</span>
 							</span>
 						{:else}
 							<button
@@ -236,26 +233,24 @@
 								aria-label="Customize dawn time"
 							>
 								<span>{String(dawn.h).padStart(2, '0')}:{String(dawn.m).padStart(2, '0')}</span>
-								<span class="text-[10px] uppercase tracking-wider text-amber-200/80">dawn</span>
-								<IconPencil size={11} stroke={1.5} class="text-amber/70 ml-0.5" />
+								<span class="text-xs text-amber-200/80">dawn</span>
+								<IconPencil size={14} stroke={1.5} class="text-amber/70 ml-0.5" />
 							</button>
 						{/if}
 					{/if}
 				</div>
 			</div>
 
-			<!-- Dynamic Phase Alert Banner (Transforms when session starts) -->
+			<!-- Dynamic Phase Status Line -->
 			<div class="flex items-center">
 				{#if currentPhase === 'pre_sunset'}
-					<div class="inline-flex items-center gap-2 rounded-full border border-lamp/25 bg-lamp/10 px-3 py-1 text-xs text-cream">
-						<IconFlame size={13} stroke={2} class="text-lamp" />
-						<span>Pre-session countdown: doors unlock tonight at <strong class="text-lamp font-mono font-medium">18:00 sunset</strong></span>
-					</div>
+					<p class="text-xs text-taupe">
+						Pre-session countdown — doors unlock tonight at <span class="text-lamp font-mono font-medium">18:00 sunset</span>
+					</p>
 				{:else}
-					<div class="inline-flex items-center gap-2 rounded-full border border-amber/30 bg-amber/10 px-3 py-1 text-xs text-cream">
-						<IconBolt size={13} stroke={2} class="text-amber" />
-						<span>All-nighter in progress: locked in until <strong class="text-amber font-mono font-medium">{String(dawn.h).padStart(2, '0')}:{String(dawn.m).padStart(2, '0')} dawn</strong></span>
-					</div>
+					<p class="text-xs text-taupe">
+						All-nighter in progress — locked in until <span class="text-amber font-mono font-medium">{String(dawn.h).padStart(2, '0')}:{String(dawn.m).padStart(2, '0')} dawn</span>
+					</p>
 				{/if}
 			</div>
 
@@ -313,11 +308,11 @@
 									<span class="absolute -right-1 top-1/2 h-2 w-1.5 -translate-y-1/2 rounded-l-sm border-l border-lamp/30 bg-night-2"></span>
 
 									<!-- Numerals -->
-									<span class="relative z-10 select-none font-mono text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-cream">
+									<span class="relative z-10 select-none font-mono text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-cream">
 										{hStr}
 									</span>
 								</div>
-								<span class="mt-2.5 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.25em] text-faint">hours</span>
+								<span class="mt-2.5 font-mono text-xs text-faint">Hours</span>
 							</div>
 
 							<!-- Colon dots -->
@@ -335,11 +330,11 @@
 									<span class="absolute -left-1 top-1/2 h-2 w-1.5 -translate-y-1/2 rounded-r-sm border-r border-lamp/30 bg-night-2"></span>
 									<span class="absolute -right-1 top-1/2 h-2 w-1.5 -translate-y-1/2 rounded-l-sm border-l border-lamp/30 bg-night-2"></span>
 
-									<span class="relative z-10 select-none font-mono text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-cream">
+									<span class="relative z-10 select-none font-mono text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-cream">
 										{mStr}
 									</span>
 								</div>
-								<span class="mt-2.5 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.25em] text-faint">minutes</span>
+								<span class="mt-2.5 font-mono text-xs text-faint">Minutes</span>
 							</div>
 
 							<!-- Colon dots -->
@@ -357,11 +352,11 @@
 									<span class="absolute -left-1 top-1/2 h-2 w-1.5 -translate-y-1/2 rounded-r-sm border-r border-lamp/30 bg-night-2"></span>
 									<span class="absolute -right-1 top-1/2 h-2 w-1.5 -translate-y-1/2 rounded-l-sm border-l border-lamp/30 bg-night-2"></span>
 
-									<span class="relative z-10 select-none font-mono text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-cream/90">
+									<span class="relative z-10 select-none font-mono text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-cream/90">
 										{sStr}
 									</span>
 								</div>
-								<span class="mt-2.5 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.25em] text-faint">seconds</span>
+								<span class="mt-2.5 font-mono text-xs text-faint">Seconds</span>
 							</div>
 						</div>
 					</div>
@@ -379,46 +374,43 @@
 							<span class="w-px h-full bg-cream/30"></span>
 						</div>
 
-						<!-- Gradient Fill -->
+						<!-- Solid Accent Fill -->
 						<div
-							class="relative h-full rounded-full bg-gradient-to-r from-cyber-teal via-lamp to-amber transition-all duration-700 ease-out"
-							style="width: {Math.max(1.5, Math.min(100, progress))}%"
-						>
-							<!-- Luminous leading edge pip -->
-							<div class="absolute right-0 top-0 bottom-0 w-2 rounded-full bg-white/90 shadow-sm"></div>
-						</div>
+							class="relative h-full w-full origin-left rounded-full bg-lamp transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+							style="transform: scaleX({Math.max(0.015, Math.min(1, progress / 100))})"
+						></div>
 					</div>
 
 					<!-- Milestones -->
-					<div class="mt-3 flex justify-between font-mono text-[10px] uppercase tracking-wider text-faint">
+					<div class="mt-3 flex justify-between font-mono text-xs text-faint">
 						{#if currentPhase === 'pre_sunset'}
 							<div class="flex flex-col items-start gap-0.5">
 								<span class="flex items-center gap-1.5 {progress >= 0 ? 'text-lamp font-medium' : ''}">
 									<span class="h-1.5 w-1.5 rounded-full {progress >= 0 ? 'bg-lamp' : 'bg-cream/20'}"></span>
 									<span>{String(dawn.h).padStart(2, '0')}:{String(dawn.m).padStart(2, '0')}</span>
 								</span>
-								<span class="text-[9px] text-faint/80 pl-3">Dawn</span>
+								<span class="text-[11px] text-faint/80 pl-3">Dawn</span>
 							</div>
 							<div class="flex flex-col items-center gap-0.5">
 								<span class="flex items-center gap-1.5 {progress >= 33 ? 'text-lamp font-medium' : ''}">
 									<span class="h-1.5 w-1.5 rounded-full {progress >= 33 ? 'bg-lamp' : 'bg-cream/20'}"></span>
 									<span>10:00</span>
 								</span>
-								<span class="text-[9px] text-faint/80">Morning</span>
+								<span class="text-[11px] text-faint/80">Morning</span>
 							</div>
 							<div class="flex flex-col items-center gap-0.5">
 								<span class="flex items-center gap-1.5 {progress >= 66 ? 'text-lamp font-medium' : ''}">
 									<span class="h-1.5 w-1.5 rounded-full {progress >= 66 ? 'bg-lamp' : 'bg-cream/20'}"></span>
 									<span>14:00</span>
 								</span>
-								<span class="text-[9px] text-faint/80">Afternoon</span>
+								<span class="text-[11px] text-faint/80">Afternoon</span>
 							</div>
 							<div class="flex flex-col items-end gap-0.5">
-								<span class="flex items-center gap-1.5 {progress >= 95 ? 'text-amber font-semibold' : ''}">
-									<span class="h-1.5 w-1.5 rounded-full {progress >= 95 ? 'bg-amber soft-blink' : 'bg-cream/20'}"></span>
+								<span class="flex items-center gap-1.5 {progress >= 95 ? 'text-amber font-medium' : ''}">
+									<span class="h-1.5 w-1.5 rounded-full {progress >= 95 ? 'bg-amber' : 'bg-cream/20'}"></span>
 									<span>18:00</span>
 								</span>
-								<span class="text-[9px] text-faint/80 pr-3">Sunset</span>
+								<span class="text-[11px] text-faint/80 pr-3">Sunset</span>
 							</div>
 						{:else}
 							<div class="flex flex-col items-start gap-0.5">
@@ -426,28 +418,28 @@
 									<span class="h-1.5 w-1.5 rounded-full {progress >= 0 ? 'bg-lamp' : 'bg-cream/20'}"></span>
 									<span>18:00</span>
 								</span>
-								<span class="text-[9px] text-faint/80 pl-3">Doors Open</span>
+								<span class="text-[11px] text-faint/80 pl-3">Doors open</span>
 							</div>
 							<div class="flex flex-col items-center gap-0.5">
 								<span class="flex items-center gap-1.5 {progress >= 33 ? 'text-lamp font-medium' : ''}">
 									<span class="h-1.5 w-1.5 rounded-full {progress >= 33 ? 'bg-lamp' : 'bg-cream/20'}"></span>
 									<span>22:00</span>
 								</span>
-								<span class="text-[9px] text-faint/80">Nightfall</span>
+								<span class="text-[11px] text-faint/80">Nightfall</span>
 							</div>
 							<div class="flex flex-col items-center gap-0.5">
 								<span class="flex items-center gap-1.5 {progress >= 66 ? 'text-lamp font-medium' : ''}">
 									<span class="h-1.5 w-1.5 rounded-full {progress >= 66 ? 'bg-lamp' : 'bg-cream/20'}"></span>
 									<span>02:00</span>
 								</span>
-								<span class="text-[9px] text-faint/80">Deep Night</span>
+								<span class="text-[11px] text-faint/80">Deep night</span>
 							</div>
 							<div class="flex flex-col items-end gap-0.5">
-								<span class="flex items-center gap-1.5 {progress >= 95 ? 'text-amber font-semibold' : ''}">
-									<span class="h-1.5 w-1.5 rounded-full {progress >= 95 ? 'bg-amber soft-blink' : 'bg-cream/20'}"></span>
+								<span class="flex items-center gap-1.5 {progress >= 95 ? 'text-amber font-medium' : ''}">
+									<span class="h-1.5 w-1.5 rounded-full {progress >= 95 ? 'bg-amber' : 'bg-cream/20'}"></span>
 									<span>{String(dawn.h).padStart(2, '0')}:{String(dawn.m).padStart(2, '0')}</span>
 								</span>
-								<span class="text-[9px] text-faint/80 pr-3">Dawn</span>
+								<span class="text-[11px] text-faint/80 pr-3">Dawn</span>
 							</div>
 						{/if}
 					</div>
@@ -456,15 +448,15 @@
 				<!-- Telemetry Status Badges -->
 				<div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-cream/8 font-mono text-xs">
 					<div class="flex items-center gap-2">
-						<span class="inline-flex items-center gap-1.5 rounded-full border border-lamp/30 bg-lamp/10 px-2.5 py-0.5 text-[11px] text-lamp font-medium">
-							<span class="h-1.5 w-1.5 rounded-full bg-lamp {currentPhase === 'session_active' ? 'soft-blink' : ''}"></span>
+						<span class="inline-flex items-center gap-1.5 rounded-full border border-lamp/30 bg-lamp/10 px-2.5 py-0.5 text-xs text-lamp font-medium">
+							<span class="h-1.5 w-1.5 rounded-full bg-lamp"></span>
 							{Math.round(progress)}% complete
 						</span>
-						<span class="text-faint text-[11px] hidden sm:inline">
+						<span class="text-faint text-xs hidden sm:inline">
 							{currentPhase === 'pre_sunset' ? 'daytime prep' : 'night session'}
 						</span>
 					</div>
-					<div class="flex items-center gap-2 text-taupe text-[11px]">
+					<div class="flex items-center gap-2 text-taupe text-xs">
 						<span class="text-cream font-medium">{remainingText}</span>
 					</div>
 				</div>

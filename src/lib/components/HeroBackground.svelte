@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Skyline from './Skyline.svelte';
-	import { gsap, prefersReducedMotion, ScrollTrigger, setupGsap } from '#lib/motion';
 
 	function getNightPhase(): 'dusk' | 'night' | 'dawn' | 'day' {
 		const hour = new Date().getHours();
@@ -20,33 +19,8 @@
 			nightPhase = getNightPhase();
 		}, 60000);
 
-		if (prefersReducedMotion() || !container || window.innerWidth < 768) {
-			return () => window.clearInterval(phaseTimer);
-		}
-
-		setupGsap();
-
-		const ctx = gsap.context(() => {
-			gsap.set(['.sky--far', '.sky--mid', '.sky--near'], {
-				scale: 1.15,
-				transformOrigin: 'center'
-			});
-
-			const scroll = {
-				trigger: container,
-				start: 'top top',
-				end: 'bottom top',
-				scrub: true
-			};
-
-			gsap.to('.sky--far', { yPercent: 4, ease: 'none', scrollTrigger: scroll });
-			gsap.to('.sky--mid', { yPercent: 8, ease: 'none', scrollTrigger: scroll });
-			gsap.to('.sky--near', { yPercent: 12, ease: 'none', scrollTrigger: scroll });
-		}, container);
-
 		return () => {
 			window.clearInterval(phaseTimer);
-			ctx.revert();
 		};
 	});
 </script>

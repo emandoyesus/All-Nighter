@@ -107,7 +107,7 @@
 	bind:this={header}
 	class="sticky top-0 z-50 border-b border-cream/10 bg-[#060a0b]/90 backdrop-blur-md transition-colors"
 >
-	<div class="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-1.5 sm:gap-3 px-3 sm:px-6 md:h-[68px]">
+	<div class="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-2 sm:gap-3 px-4 sm:px-6">
 		<!-- Left: Brand Logo & Title -->
 		<a
 			href="/"
@@ -128,10 +128,10 @@
 				</svg>
 			</div>
 			<div class="flex items-baseline gap-2">
-				<span class="text-sm sm:text-base font-semibold tracking-tight text-cream transition-colors group-hover:text-white">
+				<span class="text-sm sm:text-base font-medium tracking-tight text-cream transition-colors group-hover:text-white">
 					All Nighter
 				</span>
-				<span class="hidden font-mono text-[9px] uppercase tracking-[0.16em] text-lamp/80 lg:inline-block">
+				<span class="hidden font-mono text-xs text-faint lg:inline-block">
 					18:00–06:00
 				</span>
 			</div>
@@ -179,8 +179,8 @@
 				{:else if live}
 					<span class="soft-blink h-1.5 w-1.5 rounded-full bg-lamp"></span>
 					<span><span class="hidden xs:inline">The </span>Room</span>
-					<span class="hidden sm:inline-block rounded bg-lamp/20 px-1 py-0.2 font-mono text-[9px] uppercase tracking-wider text-lamp border border-lamp/30">
-						LIVE
+					<span class="hidden sm:inline-block rounded bg-lamp/15 px-1.5 py-0.5 font-mono text-[11px] text-lamp border border-lamp/30">
+						Live
 					</span>
 				{:else}
 					{#if isRoom}
@@ -214,15 +214,15 @@
 				aria-label={siteAudio.isPlaying ? 'Mute soundtrack' : 'Play soundtrack'}
 			>
 				{#if siteAudio.isPlaying}
-					<span class="inline-flex items-end gap-[2px] h-3 w-3" aria-hidden="true">
+					<span class="inline-flex items-end gap-0.5 h-3 w-3" aria-hidden="true">
 						<span class="eq-bar w-[2px] h-full bg-lamp rounded-full" style="animation-delay: 0s;"></span>
 						<span class="eq-bar w-[2px] h-full bg-lamp rounded-full" style="animation-delay: 0.25s;"></span>
 						<span class="eq-bar w-[2px] h-full bg-lamp rounded-full" style="animation-delay: 0.5s;"></span>
 					</span>
-					<span class="hidden sm:inline text-[11px] font-medium text-lamp">Audio on</span>
+					<span class="hidden sm:inline text-xs font-medium text-lamp">Audio on</span>
 				{:else}
-					<IconVolumeOff size={13} stroke={1.5} class="text-faint" />
-					<span class="hidden sm:inline text-[11px]">Audio</span>
+					<IconVolumeOff size={16} stroke={1.5} class="text-faint" />
+					<span class="hidden sm:inline text-xs">Audio</span>
 				{/if}
 			</button>
 
