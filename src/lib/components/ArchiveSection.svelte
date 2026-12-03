@@ -3,12 +3,11 @@
 	import { nights, type Night } from '#lib/data/archive';
 	import { loadMyNights, isTestArchiveSlug } from '#lib/data/local-logbook';
 	import { splitReveal } from '#lib/split-reveal';
-	import { tilt } from '#lib/tilt';
 	import IconChevronRight from '@tabler/icons-svelte/icons/chevron-right';
 	import IconClock from '@tabler/icons-svelte/icons/clock';
 	import IconMusic from '@tabler/icons-svelte/icons/music';
 	import IconUsers from '@tabler/icons-svelte/icons/users';
-	import IconSparkles from '@tabler/icons-svelte/icons/sparkles';
+	import IconNotebook from '@tabler/icons-svelte/icons/notebook';
 	import IconBroadcast from '@tabler/icons-svelte/icons/broadcast';
 
 	let myNights = $state<Night[]>([]);
@@ -44,14 +43,9 @@
 </script>
 
 <section id="archive" class="relative border-t border-cream/10 bg-[#060a0b] py-16 md:py-24 overflow-hidden">
-	<!-- Subtle dot ledger pattern -->
-	<div class="pointer-events-none absolute inset-0 opacity-25" style="background-image: radial-gradient(rgba(131, 249, 214, 0.15) 1px, transparent 1px); background-size: 24px 24px;"></div>
-	<!-- Ambient top gradient divider line -->
-	<div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-lamp/40 to-transparent"></div>
-
 	<div class="relative mx-auto max-w-[1400px] px-5">
 		<p class="eyebrow">{allNights.length} {allNights.length === 1 ? 'night' : 'nights'} on record</p>
-		<h2 class="mt-4 text-3xl font-semibold tracking-tight md:text-4xl" data-split use:splitReveal>
+		<h2 class="mt-4 text-3xl font-medium tracking-tight md:text-4xl" data-split use:splitReveal>
 			The archive
 		</h2>
 		<p class="mt-3 max-w-[52ch] text-sm leading-relaxed text-taupe">
@@ -62,19 +56,18 @@
 		{#if allNights.length === 1}
 			{@const night = allNights[0]}
 			<!-- Balanced showcase for single featured night -->
-			<div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
+			<div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
 				<!-- Left Column: Featured Archive Card -->
 				<div class="lg:col-span-7">
 					<a
 						href="/archive/{night.slug}"
-						class="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-cream/10 bg-night-2 p-6 transition-all duration-300 hover:border-lamp/50"
-						use:tilt={3}
+						class="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-cream/10 bg-night-2 p-6 transition-colors duration-150 hover:border-lamp/50"
 					>
 						<!-- Notebook binding spine accent -->
-						<div class="absolute left-0 top-0 bottom-0 w-1 bg-cyber-teal group-hover:w-1.5 transition-all"></div>
+						<div class="absolute left-0 top-0 bottom-0 w-1 bg-cyber-teal"></div>
 
 						<!-- Watermark Serial Index Number -->
-						<span class="pointer-events-none absolute right-5 top-3 font-mono text-5xl font-extrabold text-cream/[0.04] select-none group-hover:text-lamp/[0.08] transition-colors">
+						<span class="pointer-events-none absolute right-5 top-3 font-mono text-5xl font-medium text-cream/[0.04] select-none group-hover:text-lamp/[0.08] transition-colors">
 							{String(getLogNumber(night)).padStart(2, '0')}
 						</span>
 
@@ -82,12 +75,12 @@
 							<!-- Top Bar -->
 							<div class="flex items-center justify-between gap-2 border-b border-cream/10 pb-3 pl-1">
 								<div class="flex items-center gap-2">
-									<span class="inline-flex items-center gap-1.5 rounded bg-lamp/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-lamp border border-lamp/30">
+									<span class="inline-flex items-center gap-1.5 rounded bg-lamp/10 px-2 py-0.5 font-mono text-xs text-lamp border border-lamp/30">
 										<span class="h-1 w-1 rounded-full bg-lamp"></span>
 										{night.tag}
 									</span>
-									<span class="font-mono text-[10px] uppercase tracking-wider text-faint">
-										FEATURED LOG #{String(getLogNumber(night)).padStart(3, '0')}
+									<span class="font-mono text-xs text-faint">
+										Featured log #{String(getLogNumber(night)).padStart(3, '0')}
 									</span>
 								</div>
 								<span class="font-mono text-xs text-taupe">{night.date}</span>
@@ -95,7 +88,7 @@
 
 							<!-- Title & Note -->
 							<div class="pt-4 pl-1">
-								<h3 class="text-2xl font-semibold tracking-tight text-cream group-hover:text-lamp transition-colors leading-snug">
+								<h3 class="text-2xl font-medium text-cream group-hover:text-lamp transition-colors leading-snug">
 									{night.title}
 								</h3>
 								<p class="mt-2.5 text-sm leading-relaxed text-taupe">
@@ -108,22 +101,22 @@
 						<div class="mt-6 border-t border-cream/8 pt-4 pl-1 flex items-center justify-between gap-3 font-mono text-xs text-faint">
 							<div class="flex items-center gap-4">
 								<span class="inline-flex items-center gap-1.5">
-									<IconClock size={13} stroke={1.5} class="text-amber" />
+									<IconClock size={14} stroke={1.5} class="text-taupe" />
 									<span class="text-amber/90">{night.hours}</span>
 								</span>
 								<span class="inline-flex items-center gap-1.5">
-									<IconMusic size={13} stroke={1.5} class="text-lamp" />
+									<IconMusic size={14} stroke={1.5} class="text-taupe" />
 									<span class="text-cream/80">{night.tracks} tracks</span>
 								</span>
 								<span class="inline-flex items-center gap-1.5">
-									<IconUsers size={13} stroke={1.5} class="text-amber-200/80" />
+									<IconUsers size={14} stroke={1.5} class="text-taupe" />
 									<span class="text-cream/80">{night.heads} heads</span>
 								</span>
 							</div>
 
 							<span class="inline-flex items-center gap-1 text-taupe font-sans text-xs group-hover:text-lamp transition-colors shrink-0">
 								<span>Read logbook</span>
-								<IconChevronRight size={13} stroke={1.5} class="transition-transform group-hover:translate-x-0.5" />
+								<IconChevronRight size={14} stroke={1.5} class="transition-transform group-hover:translate-x-0.5" />
 							</span>
 						</div>
 					</a>
@@ -133,17 +126,17 @@
 				<div class="lg:col-span-5 flex flex-col justify-between rounded-xl border border-dashed border-cream/15 bg-night-2/50 p-6">
 					<div>
 						<div class="flex items-center justify-between border-b border-cream/10 pb-3">
-							<span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-faint">
-								<IconSparkles size={13} class="text-amber" />
-								<span>Personal Logbook</span>
+							<span class="inline-flex items-center gap-1.5 font-mono text-xs text-faint">
+								<IconNotebook size={14} stroke={1.5} class="text-taupe" />
+								<span>Personal logbook</span>
 							</span>
-							<span class="inline-flex items-center gap-1 rounded bg-lamp/10 px-2 py-0.5 font-mono text-[10px] text-lamp">
-								<span class="h-1 w-1 rounded-full bg-lamp animate-pulse"></span>
+							<span class="inline-flex items-center gap-1.5 rounded bg-lamp/10 px-2 py-0.5 font-mono text-xs text-lamp">
+								<span class="h-1.5 w-1.5 rounded-full bg-lamp"></span>
 								Active ledger
 							</span>
 						</div>
 
-						<h3 class="mt-4 text-xl font-semibold tracking-tight text-cream">
+						<h3 class="mt-4 text-xl font-medium text-cream">
 							Log your next lock-in
 						</h3>
 						<p class="mt-2 text-xs leading-relaxed text-taupe">
@@ -184,14 +177,13 @@
 				{#each allNights as night, i (night.seed)}
 					<a
 						href="/archive/{night.slug}"
-						class="group relative flex w-[85vw] max-w-[420px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-xl border border-cream/10 bg-night-2 p-6 transition-all duration-300 hover:border-lamp/50 sm:w-[60vw] lg:w-[390px]"
-						use:tilt={3}
+						class="group relative flex w-[85vw] max-w-[420px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-xl border border-cream/10 bg-night-2 p-6 transition-colors duration-150 hover:border-lamp/50 sm:w-[60vw] lg:w-[390px]"
 					>
 						<!-- Notebook binding spine accent -->
-						<div class="absolute left-0 top-0 bottom-0 w-1 bg-cyber-teal group-hover:w-1.5 transition-all"></div>
+						<div class="absolute left-0 top-0 bottom-0 w-1 bg-cyber-teal"></div>
 
 						<!-- Watermark Serial Index Number -->
-						<span class="pointer-events-none absolute right-5 top-3 font-mono text-5xl font-extrabold text-cream/[0.04] select-none group-hover:text-lamp/[0.08] transition-colors">
+						<span class="pointer-events-none absolute right-5 top-3 font-mono text-5xl font-medium text-cream/[0.04] select-none group-hover:text-lamp/[0.08] transition-colors">
 							{String(getLogNumber(night)).padStart(2, '0')}
 						</span>
 
@@ -199,12 +191,12 @@
 							<!-- Top Bar -->
 							<div class="flex items-center justify-between gap-2 border-b border-cream/10 pb-3 pl-1">
 								<div class="flex items-center gap-2">
-									<span class="inline-flex items-center gap-1.5 rounded bg-lamp/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-lamp border border-lamp/30">
+									<span class="inline-flex items-center gap-1.5 rounded bg-lamp/10 px-2 py-0.5 font-mono text-xs text-lamp border border-lamp/30">
 										<span class="h-1 w-1 rounded-full bg-lamp"></span>
 										{night.tag}
 									</span>
-									<span class="font-mono text-[10px] uppercase tracking-wider text-faint">
-										LOG #{String(getLogNumber(night)).padStart(3, '0')}
+									<span class="font-mono text-xs text-faint">
+										Log #{String(getLogNumber(night)).padStart(3, '0')}
 									</span>
 								</div>
 								<span class="font-mono text-xs text-taupe">{night.date}</span>
@@ -212,7 +204,7 @@
 
 							<!-- Title & Note -->
 							<div class="pt-3.5 pl-1">
-								<h3 class="text-xl font-semibold tracking-tight text-cream group-hover:text-lamp transition-colors leading-snug">
+								<h3 class="text-xl font-medium text-cream group-hover:text-lamp transition-colors leading-snug">
 									{night.title}
 								</h3>
 								<p class="mt-2 text-xs leading-relaxed text-taupe line-clamp-3">
@@ -225,22 +217,22 @@
 						<div class="mt-6 border-t border-cream/8 pt-4 pl-1 flex items-center justify-between gap-3 font-mono text-xs text-faint">
 							<div class="flex items-center gap-3">
 								<span class="inline-flex items-center gap-1">
-									<IconClock size={12} stroke={1.5} class="text-amber" />
+									<IconClock size={14} stroke={1.5} class="text-taupe" />
 									<span class="text-amber/90">{night.hours}</span>
 								</span>
 								<span class="inline-flex items-center gap-1">
-									<IconMusic size={12} stroke={1.5} class="text-lamp" />
+									<IconMusic size={14} stroke={1.5} class="text-taupe" />
 									<span class="text-cream/80">{night.tracks} tracks</span>
 								</span>
 								<span class="inline-flex items-center gap-1">
-									<IconUsers size={12} stroke={1.5} class="text-amber-200/80" />
+									<IconUsers size={14} stroke={1.5} class="text-taupe" />
 									<span class="text-cream/80">{night.heads}</span>
 								</span>
 							</div>
 
 							<span class="inline-flex items-center gap-1 text-taupe font-sans text-xs group-hover:text-lamp transition-colors shrink-0">
 								<span>Read</span>
-								<IconChevronRight size={13} stroke={1.5} class="transition-transform group-hover:translate-x-0.5" />
+								<IconChevronRight size={14} stroke={1.5} class="transition-transform group-hover:translate-x-0.5" />
 							</span>
 						</div>
 					</a>

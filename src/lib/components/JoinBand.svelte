@@ -2,8 +2,6 @@
 	import { TELEGRAM_URL } from '#lib/config';
 	import { reveal } from '#lib/reveal';
 	import { splitReveal } from '#lib/split-reveal';
-	import { scrubWords } from '#lib/scrub-words';
-	import { magnetic } from '#lib/magnetic';
 	import Marquee from './Marquee.svelte';
 
 	const ticker = [
@@ -21,21 +19,20 @@
 <section class="relative overflow-hidden border-t border-cream/10">
 	<div class="relative mx-auto max-w-[1400px] px-5 pb-16 pt-20 md:pb-20 md:pt-24">
 		<h2
-			class="max-w-[22ch] text-3xl font-semibold tracking-tight md:text-5xl"
+			class="max-w-[22ch] text-3xl font-medium tracking-tight md:text-5xl"
 			data-split
 			use:splitReveal
 		>
-			The next one starts when someone opens the door.
+			The next one starts when someone opens the door
 		</h2>
-		<p class="mt-4 max-w-[46ch] leading-relaxed text-taupe" use:scrubWords>
+		<p class="mt-4 max-w-[46ch] leading-relaxed text-taupe">
 			We post the link in Telegram first. Bring a track. Bring something to work on.
 		</p>
 		<div class="mt-8 flex flex-wrap gap-3" data-reveal use:reveal={120}>
-			<a href="/room" class="btn btn-amber" use:magnetic={0.2}>Create a room</a>
+			<a href="/room" class="btn btn-amber">Create a room</a>
 			<a
 				href={TELEGRAM_URL}
 				class="btn btn-ghost text-sm"
-				use:magnetic={0.12}
 				target="_blank"
 				rel="noreferrer"
 			>

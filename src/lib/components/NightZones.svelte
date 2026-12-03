@@ -87,8 +87,8 @@
 		<div class="flex flex-wrap items-baseline justify-between gap-3">
 			<div>
 				<p class="eyebrow">Who's awake</p>
-				<h2 class="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">
-					Where night has fallen right now.
+				<h2 class="mt-2 text-2xl font-medium md:text-3xl">
+					Where night has fallen right now
 				</h2>
 			</div>
 			<p class="num text-xs text-faint">
@@ -101,7 +101,7 @@
 		</p>
 
 		<!-- Horizontal city timezone badges -->
-		<div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+		<div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
 			{#each cityStatuses as city (city.city)}
 				<div
 					class="flex flex-col justify-between rounded-field border p-3 transition-colors {city.isDeepNight
@@ -117,19 +117,19 @@
 							{city.city}
 						</span>
 						{#if city.isDeepNight || city.isNightEvening}
-							<IconMoon size={13} stroke={1.5} class="text-lamp shrink-0" />
+							<IconMoon size={16} stroke={1.5} class="text-lamp shrink-0" />
 						{:else if city.isDawn}
-							<IconSunrise size={13} stroke={1.5} class="text-amber shrink-0" />
+							<IconSunrise size={16} stroke={1.5} class="text-amber shrink-0" />
 						{:else}
-							<IconSun size={12} stroke={1.5} class="text-faint/60 shrink-0" />
+							<IconSun size={16} stroke={1.5} class="text-faint shrink-0" />
 						{/if}
 					</div>
 
 					<div class="mt-3 flex items-baseline justify-between">
-						<span class="num text-sm font-semibold {city.isDawn ? 'text-amber' : city.isNight ? 'text-lamp' : 'text-cream/90'}">
+						<span class="num text-sm font-medium {city.isDawn ? 'text-amber' : city.isNight ? 'text-lamp' : 'text-cream/90'}">
 							{city.timeString}
 						</span>
-						<span class="num text-[10px] uppercase tracking-wider {city.isDawn ? 'text-amber-200/80 font-medium' : 'text-faint'}">
+						<span class="num text-xs {city.isDawn ? 'text-amber-200/80' : 'text-faint'}">
 							{city.phase}
 						</span>
 					</div>
