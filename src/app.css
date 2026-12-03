@@ -25,7 +25,7 @@
 	--color-night-3: #0f0f0f;
 	--color-cream: #f3ece1;
 	--color-taupe: #a8a092;
-	--color-faint: #635d54;
+	--color-faint: #827a6e;
 	--color-lamp: #83f9d6;
 	--color-lamp-2: #a5fbe2;
 	--color-amber: #FFB84D;
@@ -89,10 +89,9 @@
 
 .eyebrow {
 	font-family: var(--font-mono);
-	font-size: 11px;
+	font-size: 12px;
 	line-height: 1.4;
-	letter-spacing: 0.2em;
-	text-transform: uppercase;
+	letter-spacing: 0.01em;
 	color: var(--color-faint);
 }
 
@@ -722,10 +721,9 @@ input[type='range'].seek {
 
 .marquee__item {
 	font-family: var(--font-mono);
-	font-size: 11px;
+	font-size: 12px;
 	line-height: 1;
-	letter-spacing: 0.22em;
-	text-transform: uppercase;
+	letter-spacing: 0.02em;
 	color: var(--color-faint);
 	white-space: nowrap;
 }
@@ -765,8 +763,8 @@ input[type='range'].seek {
 .progress-fill {
 	height: 100%;
 	border-radius: 999px;
-	background: linear-gradient(90deg, var(--color-cyber-teal), var(--color-lamp), var(--color-amber));
-	transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+	background: var(--color-lamp);
+	transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* --- mode states -------------------------------------------------------- */
@@ -808,9 +806,8 @@ input[type='range'].seek {
 	align-items: center;
 	gap: 0.5rem;
 	font-family: var(--font-mono);
-	font-size: 11px;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
+	font-size: 12px;
+	letter-spacing: 0.01em;
 	color: var(--color-faint);
 }
 
